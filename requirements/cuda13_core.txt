@@ -2,4 +2,4 @@
 # LMCACHE_CUDA_MAJOR is unset or "13" (the default, matching the PyPI build).
 # The cu12 analogue lives in cuda12_core.txt.
 
-cupy-cuda13x
+# cupy-cuda13x

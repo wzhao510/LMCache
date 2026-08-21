@@ -8,6 +8,7 @@ zero changes to this file.
 
 # Standard
 from pathlib import Path
+import os
 import sys
 
 ROOT_DIR = Path(__file__).parent
@@ -22,6 +23,10 @@ from setuptools import find_packages, setup  # noqa: E402
 # First Party
 from setup_extensions import BuildPolicy, BuildProfile  # noqa: E402
 
+
+base_version = "0.5.4"
+build_number = os.environ.get('MACA_AI_VERSION', '0.0.0.0')
+version = f'{base_version}+maca{build_number}'
 
 def _read_requirements(path: Path) -> list[str]:
     if not path.exists():
@@ -53,6 +58,7 @@ if __name__ == "__main__":
             )
 
     setup(
+        version=version,
         packages=find_packages(exclude=("csrc",)),
         ext_modules=ext_modules,
         cmdclass=cmdclass,

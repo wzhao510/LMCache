@@ -69,8 +69,8 @@ class CudaProfile(BuildProfile):
                 sources=cuda_sources,
                 include_dirs=[CSRC_DIR],
                 extra_compile_args={
-                    "cxx": [flag_cxx_abi, "-std=c++17"],
-                    "nvcc": [flag_cxx_abi],
+                    "cxx": [flag_cxx_abi, "-std=c++17", "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__"],
+                    "nvcc": [flag_cxx_abi, "-U__CUDA_NO_HALF_OPERATORS__", "-U__CUDA_NO_HALF_CONVERSIONS__", "-U__CUDA_NO_HALF2_OPERATORS__"],
                 },
             ),
         ]
